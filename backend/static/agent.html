@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barclays Support — Agent Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F5F7; color: #1D1D1F; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    
+    .agent-header { 
+      background: rgba(245,245,247,0.85); 
+      backdrop-filter: blur(20px) saturate(180%); 
+      -webkit-backdrop-filter: blur(20px) saturate(180%); 
+      padding: 16px 32px; 
+      display: flex; 
+      align-items: center; 
+      gap: 16px; 
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .agent-header h1 { font-size: 17px; font-weight: 700; color: #1D1D1F; letter-spacing: -0.01em; }
+    .agent-header .badge { background: rgba(52,199,89,0.10); color: #34C759; border: 1px solid rgba(52,199,89,0.20); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    
+    .container { max-width: 900px; margin: 24px auto; padding: 0 20px; }
+    
+    .panel { 
+      background: #FFFFFF; 
+      border: 1px solid rgba(0,0,0,0.08); 
+      border-radius: 22px; 
+      margin-bottom: 20px; 
+      overflow: hidden; 
+      box-shadow: none;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      animation: fadeUp 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+    .panel:hover { box-shadow: none; border-color: rgba(0,0,0,0.15); }
+    .panel:nth-child(1) { animation-delay: 0s; }
+    .panel:nth-child(2) { animation-delay: 0.07s; }
+    .panel:nth-child(3) { animation-delay: 0.14s; }
+    .panel:nth-child(4) { animation-delay: 0.21s; }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    
+    .panel-title { padding: 16px 20px; border-bottom: 1px solid rgba(0,0,0,0.06); font-weight: 600; font-size: 11px; color: #86868B; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Queue */
+    .queue-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid rgba(0,0,0,0.06); transition: background 0.15s ease; }
+    .queue-item:hover { background: rgba(0,113,227,0.03); }
+    .queue-item:last-child { border-bottom: none; }
+    .queue-info { display: flex; align-items: center; gap: 12px; }
+    .queue-avatar { width: 36px; height: 36px; border-radius: 12px; background: rgba(0,113,227,0.08); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .queue-label { font-size: 13px; color: #424245; font-weight: 500; }
+    .btn-accept { padding: 6px 16px; border: none; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+    .btn-accept:active { transform: scale(0.97); }
+    .btn-accept-chat { background: #0071E3; color: #fff; }
+    .btn-accept-chat:hover { background: #0077ED; box-shadow: none; }
+    .btn-accept-call { background: #34C759; color: #fff; }
+    .btn-accept-call:hover { background: #2EB84E; box-shadow: none; }
+    .empty-state { padding: 40px 20px; text-align: center; color: #86868B; font-size: 13px; font-weight: 500; }
+
+    /* Chat */
+    .chat-container { display: none; }
+    .chat-container.active { display: flex; flex-direction: column; }
+    .chat-messages { height: 300px; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; background: #FBFBFD; }
+    .chat-msg { max-width: 75%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; word-break: break-word; animation: fadeUp 0.2s ease; }
+    .chat-msg-user { background: rgba(0,0,0,0.05); color: #1D1D1F; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .chat-msg-agent { background: #0071E3; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-msg-system { background: transparent; color: #86868B; font-size: 11px; align-self: center; font-style: italic; }
+    .chat-input-bar { display: flex; gap: 8px; padding: 12px 20px; border-top: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; }
+    .chat-input-bar input { flex: 1; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 10px 14px; color: #1D1D1F; font-size: 13px; outline: none; font-family: inherit; transition: all 0.2s ease; }
+    .chat-input-bar input:focus { border-color: #0071E3; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(0,113,227,0.10); }
+    .chat-input-bar button { padding: 10px 20px; background: #0071E3; color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .chat-input-bar button:hover { background: #0077ED; }
+    .chat-input-bar button:active { transform: scale(0.97); }
+
+    /* VoIP */
+    .voip-panel { display: none; text-align: center; padding: 40px 20px; }
+    .voip-panel.active { display: block; }
+    .voip-status { font-size: 15px; margin-bottom: 12px; font-weight: 600; color: #424245; }
+    .voip-timer { font-size: 34px; font-weight: 800; font-family: 'DM Sans', monospace; color: #34C759; margin-bottom: 20px; letter-spacing: -0.03em; }
+    .voip-controls { display: flex; gap: 16px; justify-content: center; }
+    .voip-controls button { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 22px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; }
+    .voip-controls button:active { transform: scale(0.93); }
+    .btn-voip-mute { background: rgba(0,0,0,0.06); color: #424245; }
+    .btn-voip-mute:hover { background: rgba(0,0,0,0.10); }
+    .btn-voip-mute.muted { background: #1D1D1F; color: #FFFFFF; }
+    .btn-voip-hangup { background: #FF3B30; color: #fff; }
+    .btn-voip-hangup:hover { background: #E03126; box-shadow: none; }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+  </style>
+</head>
+<body>
+  <div class="agent-header">
+    <h1>🎧 Support Agent Panel</h1>
+    <span class="badge">● Online</span>
+  </div>
+
+  <div class="container">
+    <!-- Waiting Queue -->
+    <div class="panel">
+      <div class="panel-title">Incoming Requests</div>
+      <div id="queue-list">
+        <div class="empty-state" id="empty-queue">No incoming requests. Waiting for users...</div>
+      </div>
+    </div>
+
+    <!-- Active Chat -->
+    <div class="panel">
+      <div class="panel-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Active Chat</span>
+        <div id="active-chat-controls" style="display:none; gap:8px;">
+          <button id="agent-screen-share" class="btn-accept" style="background:#AF52DE; padding:4px 10px; font-size:11px; border-radius:8px;">🖥️ Request Screen</button>
+          <button id="agent-invite-call" class="btn-accept btn-accept-call" style="padding:4px 10px; font-size:11px;">📞 Call User</button>
+          <button id="agent-escalate-btn" class="btn-accept" style="background:#FF9500; padding:4px 10px; font-size:11px; border-radius:8px;">⚠️ Escalate</button>
+          <button id="agent-end-chat" class="btn-accept" style="background:#FF3B30; padding:4px 10px; font-size:11px; border-radius:8px;">✕ End Chat</button>
+        </div>
+      </div>
+      <div id="chat-area" class="chat-container">
+        <div id="agent-chat-messages" class="chat-messages"></div>
+        <div id="agent-typing-indicator" style="display:none; padding: 0 20px 10px; font-size:11px; color:#86868B; font-style:italic;">User is typing...</div>
+        <div class="chat-input-bar">
+          <input type="file" id="agent-attach-input" style="display:none;" accept="image/*" />
+          <button id="agent-attach-btn" style="background:transparent; color:#64748b; padding:0; border:none; font-size:18px; cursor:pointer;" title="Attach Image">📎</button>
+          <input id="agent-chat-input" type="text" placeholder="Type a message..." style="flex:1;" />
+          <button id="agent-chat-send">Send</button>
+        </div>
+      </div>
+      <div id="chat-empty" class="empty-state">No active chat. Accept a request from the queue above.</div>
+    </div>
+
+    <!-- Private Notes -->
+    <div class="panel" id="notes-panel" style="display:none;">
+      <div class="panel-title">Private Internal Notes</div>
+      <div style="padding:16px 20px;">
+        <textarea id="agent-notes" style="width:100%; height:100px; background:#F5F5F7; color:#1D1D1F; border:1px solid rgba(0,0,0,0.08); border-radius:12px; padding:12px; font-size:12px; font-family:inherit; resize:vertical; outline:none; transition:border-color 0.2s ease;" placeholder="Write internal notes about this user context here. This is NOT visible to the user..."></textarea>
+      </div>
+    </div>
+
+    <!-- Active VoIP -->
+    <div class="panel">
+      <div class="panel-title">Voice Call</div>
+      <div id="voip-area" class="voip-panel">
+        <div class="voip-status" id="agent-voip-status">Connected</div>
+        <div class="voip-timer" id="agent-voip-timer">00:00</div>
+        <div class="voip-controls">
+          <button class="btn-voip-mute" id="agent-voip-mute">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          </button>
+          <button class="btn-voip-hangup" id="agent-voip-hangup">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="voip-empty" class="empty-state">No active call.</div>
+    </div>
+
+    <!-- Floating PiP Screen Share -->
+    <div id="screen-area" style="display:none; position:fixed; bottom:20px; right:20px; width:420px; min-width:200px; min-height:150px; background:#FFFFFF; border:1px solid rgba(0,0,0,0.12); border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,0.15); z-index:9999; overflow:hidden; resize:both;">
+      <div id="screen-pip-header" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(245,245,247,0.9); backdrop-filter:blur(20px); cursor:grab; user-select:none; border-bottom:1px solid rgba(0,0,0,0.06);">
+        <span style="color:#1D1D1F; font-size:12px; font-weight:600;">🖥️ User Screen (PiP)</span>
+        <button onclick="stopAgentScreenShare()" style="background:#FF3B30; color:#fff; border:none; padding:3px 8px; border-radius:6px; cursor:pointer; font-size:10px; font-weight:600;">✕ Close</button>
+      </div>
+      <video id="agent-screen-video" style="width:100%; display:block; background:#000;" playsinline autoplay></video>
+    </div>
+  </div>
+
+  <script>
+    const WSBASE = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`;
+    let panelWS = null;
+    let activeRoomId = null;
+    let voipWS = null;
+    let peerConnection = null;
+    let localStream = null;
+    let callTimer = null;
+    let callSeconds = 0;
+
+    const queueList = document.getElementById("queue-list");
+    const emptyQueue = document.getElementById("empty-queue");
+    const chatArea = document.getElementById("chat-area");
+    const chatEmpty = document.getElementById("chat-empty");
+    const chatMsgs = document.getElementById("agent-chat-messages");
+    const chatInput = document.getElementById("agent-chat-input");
+    const chatSend = document.getElementById("agent-chat-send");
+    const voipArea = document.getElementById("voip-area");
+    const voipEmpty = document.getElementById("voip-empty");
+    const voipStatus = document.getElementById("agent-voip-status");
+    const voipTimerEl = document.getElementById("agent-voip-timer");
+    const voipMute = document.getElementById("agent-voip-mute");
+    const voipHangup = document.getElementById("agent-voip-hangup");
+
+    /* ── Connect to agent panel WebSocket ── */
+    function connectPanel() {
+      panelWS = new WebSocket(`${WSBASE}/ws/agent-panel`);
+
+      panelWS.onopen = () => {
+        console.log("[Agent Panel] Connected to server");
+        // Re-show connection status
+        const badge = document.querySelector(".agent-header .badge");
+        if (badge) badge.textContent = "● Online";
+      };
+
+      panelWS.onmessage = (e) => {
+        let msg;
+        try { msg = JSON.parse(e.data); } catch(err) { console.error("[Agent Panel] Bad JSON:", e.data); return; }
+
+        if (msg.type === "new_user") {
+          emptyQueue.style.display = "none";
+          addQueueItem(msg.room_id, "chat");
+        } else if (msg.type === "incoming_call") {
+          emptyQueue.style.display = "none";
+          addQueueItem(msg.call_id, "call");
+        } else if (msg.type === "incoming_screen") {
+          addChatMsg("system", `User has started a screen share. <button onclick="acceptScreenShare('${msg.call_id}')" style="background:#8b5cf6;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:10px;margin-left:8px;">Watch Screen</button>`);
+        } else if (msg.type === "chat_accepted") {
+          chatEmpty.style.display = "none";
+          chatArea.classList.add("active");
+          document.getElementById('active-chat-controls').style.display = 'flex';
+          document.getElementById('notes-panel').style.display = 'block';
+          document.getElementById('agent-notes').value = localStorage.getItem('notes_' + activeRoomId) || "";
+          addChatMsg("system", "Chat connected. You are now speaking with a user.");
+        } else if (msg.type === "user_message") {
+          addChatMsg("user", msg.content);
+        } else if (msg.type === "chat_attachment") {
+          addChatMsg("user", `<div style="font-weight:600;font-size:10px;margin-bottom:4px;">📎 ${msg.filename}</div><img src="${msg.content}" style="max-width:100%; border-radius:4px; margin-top:4px;">`);
+        } else if (msg.type === "user_activity") {
+          addChatMsg("system", `${msg.content}`);
+        } else if (msg.type === "typing") {
+          document.getElementById("agent-typing-indicator").style.display = "block";
+        } else if (msg.type === "stop_typing") {
+          document.getElementById("agent-typing-indicator").style.display = "none";
+        } else if (msg.type === "chat_ended") {
+          addChatMsg("system", msg.content + " Closing in 5s...");
+          document.getElementById('active-chat-controls').style.display = "none";
+          document.getElementById('notes-panel').style.display = "none";
+          document.getElementById("agent-typing-indicator").style.display = "none";
+          setTimeout(() => {
+            chatArea.classList.remove("active");
+            chatEmpty.style.display = "block";
+            chatMsgs.innerHTML = "";
+          }, 5000);
+          activeRoomId = null;
+        }
+      };
+
+      panelWS.onerror = (e) => {
+        console.error("[Agent Panel] WebSocket error:", e);
+        const badge = document.querySelector(".agent-header .badge");
+        if (badge) { badge.textContent = "● Error"; badge.style.background = "rgba(239,68,68,0.10)"; badge.style.color = "#FF3B30"; badge.style.borderColor = "rgba(239,68,68,0.20)"; }
+      };
+
+      panelWS.onclose = () => {
+        console.log("[Agent Panel] Disconnected, reconnecting in 3s...");
+        const badge = document.querySelector(".agent-header .badge");
+        if (badge) { badge.textContent = "● Offline"; badge.style.background = "rgba(239,68,68,0.10)"; badge.style.color = "#FF3B30"; badge.style.borderColor = "rgba(239,68,68,0.20)"; }
+        panelWS = null;
+        setTimeout(connectPanel, 3000);
+      };
+    }
+
+    function addQueueItem(itemId, type) {
+      // Remove duplicate
+      const existing = document.getElementById(`q-${itemId}`);
+      if (existing) return;
+
+      const div = document.createElement("div");
+      div.className = "queue-item";
+      div.id = `q-${itemId}`;
+      div.innerHTML = `
+        <div class="queue-info">
+          <div class="queue-avatar">${type === "call" ? "📞" : "💬"}</div>
+          <div class="queue-label">${type === "call" ? "Incoming voice call" : "User requesting chat support"}</div>
+        </div>
+        <button class="btn-accept ${type === "call" ? "btn-accept-call" : "btn-accept-chat"}">${type === "call" ? "Answer Call" : "Accept Chat"}</button>
+      `;
+      div.querySelector("button").addEventListener("click", () => {
+        if (type === "chat") acceptChat(itemId);
+        else acceptCall(itemId);
+        div.remove();
+        if (queueList.querySelectorAll(".queue-item").length === 0) emptyQueue.style.display = "block";
+      });
+      queueList.appendChild(div);
+    }
+
+    /* ── Accept Chat ── */
+    function acceptChat(roomId) {
+      if (!panelWS || panelWS.readyState !== WebSocket.OPEN) {
+        console.error("[Agent Panel] Cannot accept chat: WebSocket not open");
+        return;
+      }
+      activeRoomId = roomId;
+      panelWS.send(JSON.stringify({ action: "accept_chat", room_id: roomId }));
+    }
+
+    /* ── Notes ── */
+    document.getElementById("agent-notes").addEventListener("input", (e) => {
+      if (activeRoomId) localStorage.setItem('notes_' + activeRoomId, e.target.value);
+    });
+
+    /* ── Typing Indicators & Send Chat ── */
+    chatSend.addEventListener("click", sendChat);
+    let agentTypingTimer = null;
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendChat(); }
+    });
+    chatInput.addEventListener("input", () => {
+      if (activeRoomId && panelWS && panelWS.readyState === WebSocket.OPEN) {
+        panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "typing" }));
+        if (agentTypingTimer) clearTimeout(agentTypingTimer);
+        agentTypingTimer = setTimeout(() => {
+          if (panelWS && panelWS.readyState === WebSocket.OPEN) {
+            panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "stop_typing" }));
+          }
+        }, 1500);
+      }
+    });
+
+    const macros = {
+      "/wait": "Please give me a moment to review the exact risk discrepancies the AI flagged on your documents.",
+      "/hello": "Hello! I am a human support agent. How can I assist you with your Trade Docs today?",
+      "/upload": "Could you please ensure all required documents (Invoices, POs, BOLs) are uploaded as PDF or clear images?"
+    };
+
+    function sendChat() {
+      let text = chatInput.value.trim();
+      if (!text || !activeRoomId) return;
+      if (!panelWS || panelWS.readyState !== WebSocket.OPEN) {
+        addChatMsg("system", "Connection lost. Reconnecting...");
+        return;
+      }
+      if (macros[text]) text = macros[text];
+      addChatMsg("agent", text);
+      panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, content: text }));
+      chatInput.value = "";
+    }
+
+    function addChatMsg(role, text) {
+      const div = document.createElement("div");
+      div.className = `chat-msg chat-msg-${role}`;
+      if (text.startsWith("<div") || text.includes("<button") || (role==='agent' && text.includes("<img"))) {
+        div.innerHTML = text;
+      } else {
+        div.textContent = text;
+      }
+      chatMsgs.appendChild(div);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+
+    document.getElementById("agent-end-chat").addEventListener("click", () => {
+      if (!activeRoomId || !panelWS || panelWS.readyState !== WebSocket.OPEN) return;
+      panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "chat_ended", content: "Agent ended the chat." }));
+      document.getElementById('active-chat-controls').style.display = "none";
+      document.getElementById('notes-panel').style.display = "none";
+      document.getElementById("agent-typing-indicator").style.display = "none";
+      
+      addChatMsg("system", "You ended the chat. You have 15s to download the transcript before the session closes.");
+      const dlBtn = `<button style="margin-top:6px; padding:6px 12px; font-size:11px; font-weight:600; background:#3b82f6; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="downloadAgentTranscript('${activeRoomId}')">⬇️ Download Support Transcript</button>`;
+      addChatMsg("system", dlBtn);
+
+      setTimeout(() => {
+        chatArea.classList.remove("active");
+        chatEmpty.style.display = "block";
+        chatMsgs.innerHTML = "";
+      }, 15000);
+      activeRoomId = null;
+    });
+
+    document.getElementById("agent-invite-call").addEventListener("click", () => {
+      if (!activeRoomId || !panelWS || panelWS.readyState !== WebSocket.OPEN) return;
+      panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "call_invite", content: "Call initiated." }));
+      addChatMsg("system", "Sent voice call invitation to user.");
+    });
+
+    document.getElementById("agent-screen-share").addEventListener("click", () => {
+      if (!activeRoomId || !panelWS || panelWS.readyState !== WebSocket.OPEN) return;
+      panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "screen_share_request", content: "Agent requested to view your screen." }));
+      addChatMsg("system", "Sent screen sharing request.");
+    });
+
+    // Escalation to Senior Manager
+    document.getElementById("agent-escalate-btn").addEventListener("click", () => {
+      if (!activeRoomId || !panelWS || panelWS.readyState !== WebSocket.OPEN) return;
+      panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "chat_escalated", content: "Conversation escalated to higher authorities." }));
+      
+      addChatMsg("system", "⚠️ Conversation escalated to higher authorities. You have 15s to download the transcript before the session closes.");
+      const dlBtn = `<button style="margin-top:6px; padding:6px 12px; font-size:11px; font-weight:600; background:#f59e0b; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="downloadAgentTranscript('${activeRoomId}')">⬇️ Download Escalation Transcript</button>`;
+      addChatMsg("system", dlBtn);
+
+      document.getElementById('active-chat-controls').style.display = "none";
+      document.getElementById('notes-panel').style.display = "none";
+      
+      setTimeout(() => {
+        chatArea.classList.remove("active");
+        chatEmpty.style.display = "block";
+        chatMsgs.innerHTML = "";
+      }, 15000);
+      activeRoomId = null;
+    });
+
+    window.downloadAgentTranscript = function(roomId) {
+      let text = "BARCLAYS TRADE FINANCE - AGENT SUPPORT TRANSCRIPT\n";
+      text += "=================================================\n";
+      text += `Room ID: ${roomId}\nDate: ${new Date().toLocaleString()}\n`;
+      text += "=================================================\n\n";
+      
+      const msgs = chatMsgs.querySelectorAll('.chat-msg');
+      msgs.forEach(m => {
+        let role = "User";
+        if (m.classList.contains('chat-msg-agent')) role = "Agent";
+        if (m.classList.contains('chat-msg-system')) role = "System";
+        if (m.innerText.includes("⬇️")) return;
+        text += `[${role}] ${m.innerText.trim()}\n`;
+      });
+      
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `agent_transcript_${roomId}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("agent-attach-btn").addEventListener("click", () => document.getElementById("agent-attach-input").click());
+    document.getElementById("agent-attach-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeRoomId || !panelWS || panelWS.readyState !== WebSocket.OPEN) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const b64 = ev.target.result;
+        panelWS.send(JSON.stringify({ action: "send_message", room_id: activeRoomId, type: "chat_attachment", filename: file.name, content: b64 }));
+        addChatMsg("agent", `<div style="font-weight:600;font-size:10px;margin-bottom:4px;">📎 ${file.name}</div><img src="${b64}" style="max-width:100%; border-radius:4px; margin-top:4px;">`);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    /* ── Accept VoIP Call ── */
+    async function acceptCall(callId) {
+      voipEmpty.style.display = "none";
+      voipArea.classList.add("active");
+      voipStatus.textContent = "Connecting...";
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch {
+        voipStatus.textContent = "Microphone access denied.";
+        return;
+      }
+
+      voipWS = new WebSocket(`${WSBASE}/ws/voip`);
+      voipWS.onopen = () => {
+        voipWS.send(JSON.stringify({ type: "register", role: "agent", call_id: callId }));
+      };
+
+      voipWS.onmessage = async (e) => {
+        const msg = JSON.parse(e.data);
+
+        if (msg.type === "offer") {
+          peerConnection = new RTCPeerConnection({
+            iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+          });
+
+          localStream.getTracks().forEach(t => peerConnection.addTrack(t, localStream));
+
+          peerConnection.onicecandidate = (ev) => {
+            if (ev.candidate && voipWS.readyState === WebSocket.OPEN) {
+              voipWS.send(JSON.stringify({ type: "ice-candidate", candidate: ev.candidate.toJSON() }));
+            }
+          };
+
+          peerConnection.ontrack = (ev) => {
+            const audio = new Audio();
+            audio.srcObject = ev.streams[0];
+            audio.play();
+            voipStatus.textContent = "Connected";
+            startTimer();
+          };
+
+          await peerConnection.setRemoteDescription(new RTCSessionDescription({ type: "offer", sdp: msg.sdp }));
+          const answer = await peerConnection.createAnswer();
+          await peerConnection.setLocalDescription(answer);
+          voipWS.send(JSON.stringify({ type: "answer", sdp: answer.sdp }));
+
+        } else if (msg.type === "ice-candidate" && msg.candidate) {
+          await peerConnection.addIceCandidate(new RTCIceCandidate(msg.candidate));
+
+        } else if (msg.type === "hangup") {
+          endAgentCall("User ended the call");
+        }
+      };
+
+      voipWS.onclose = () => { voipWS = null; };
+    }
+
+    function startTimer() {
+      callSeconds = 0;
+      callTimer = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const s = String(callSeconds % 60).padStart(2, "0");
+        voipTimerEl.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function endAgentCall(reason) {
+      if (callTimer) { clearInterval(callTimer); callTimer = null; }
+      if (peerConnection) { peerConnection.close(); peerConnection = null; }
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      if (voipWS) { voipWS.close(); voipWS = null; }
+      voipStatus.textContent = reason || "Call ended";
+      voipTimerEl.textContent = "Closing in 5s...";
+
+      setTimeout(() => {
+        if (voipArea.classList.contains("active")) {
+          voipArea.classList.remove("active");
+          voipEmpty.style.display = "block";
+        }
+      }, 5000);
+    }
+
+    voipMute.addEventListener("click", () => {
+      if (localStream) {
+        const track = localStream.getAudioTracks()[0];
+        if (track) {
+          track.enabled = !track.enabled;
+          if (track.enabled) {
+            voipMute.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`;
+            voipMute.classList.remove("muted");
+          } else {
+            voipMute.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`;
+            voipMute.classList.add("muted");
+          }
+        }
+      }
+    });
+
+    voipHangup.addEventListener("click", () => {
+      if (voipWS && voipWS.readyState === WebSocket.OPEN) {
+        voipWS.send(JSON.stringify({ type: "hangup" }));
+      }
+      endAgentCall("Call ended");
+    });
+
+    /* ── Accept WebRTC Screen Share ── */
+    let screenPC = null;
+    let screenWS = null;
+
+    window.acceptScreenShare = async function(callId) {
+      document.getElementById("screen-area").style.display = "block";
+      
+      screenWS = new WebSocket(`${WSBASE}/ws/voip-video`);
+      screenWS.onopen = () => {
+        screenWS.send(JSON.stringify({ type: "register", role: "agent", call_id: callId }));
+      };
+      
+      let iceQueue = [];
+      let isRemoteDescSet = false;
+
+      screenWS.onmessage = async (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.type === "offer") {
+          screenPC = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+          screenPC.onicecandidate = (ev) => {
+            if (ev.candidate && screenWS.readyState === WebSocket.OPEN) {
+              screenWS.send(JSON.stringify({ type: "ice-candidate", candidate: ev.candidate.toJSON() }));
+            }
+          };
+          screenPC.ontrack = (ev) => {
+            const videoEl = document.getElementById("agent-screen-video");
+            videoEl.srcObject = ev.streams[0];
+            videoEl.play();
+          };
+          await screenPC.setRemoteDescription(new RTCSessionDescription({ type: "offer", sdp: msg.sdp }));
+          isRemoteDescSet = true;
+          
+          while(iceQueue.length > 0) {
+            await screenPC.addIceCandidate(new RTCIceCandidate(iceQueue.shift()));
+          }
+
+          const answer = await screenPC.createAnswer();
+          await screenPC.setLocalDescription(answer);
+          screenWS.send(JSON.stringify({ type: "answer", sdp: answer.sdp }));
+        } else if (msg.type === "ice-candidate" && msg.candidate) {
+          if (!isRemoteDescSet) {
+             iceQueue.push(msg.candidate);
+          } else {
+             await screenPC.addIceCandidate(new RTCIceCandidate(msg.candidate));
+          }
+        } else if (msg.type === "hangup") {
+          stopAgentScreenShare();
+        }
+      };
+    };
+
+    window.stopAgentScreenShare = function() {
+      if (screenPC) { screenPC.close(); screenPC = null; }
+      if (screenWS && screenWS.readyState === WebSocket.OPEN) { screenWS.send(JSON.stringify({type:"hangup"})); screenWS.close(); }
+      document.getElementById("screen-area").style.display = "none";
+      const videoEl = document.getElementById("agent-screen-video");
+      if (videoEl) videoEl.srcObject = null;
+    };
+
+    // PiP Drag Logic
+    (function() {
+      const pip = document.getElementById('screen-area');
+      const header = document.getElementById('screen-pip-header');
+      let isDragging = false, offsetX = 0, offsetY = 0;
+      header.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        offsetX = e.clientX - pip.getBoundingClientRect().left;
+        offsetY = e.clientY - pip.getBoundingClientRect().top;
+        header.style.cursor = 'grabbing';
+      });
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        pip.style.left = (e.clientX - offsetX) + 'px';
+        pip.style.top = (e.clientY - offsetY) + 'px';
+        pip.style.right = 'auto';
+        pip.style.bottom = 'auto';
+      });
+      document.addEventListener('mouseup', () => {
+        isDragging = false;
+        header.style.cursor = 'grab';
+      });
+    })();
+
+    /* ── Initialize ── */
+    connectPanel();
+  </script>
+</body>
+</html>

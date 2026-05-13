@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+backend/venv/
+
+# Local runtime data
+backend/uploads/
+uploads/
+
+# Node
+node_modules/
+
+# OS/Editor
+.DS_Store
+.vscode/
+
+# Logs
+*.log
+
+# Vercel
+.vercel
+
+# Environment
+.env
+.env*.local
+.vault_key
+
+# Aider
+.aider*
+
+# Binaries & tunnels
+cloudflared
+lt_url.txt
+
+# Test artifacts
+api_test_out.json
+git_audit.txt

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barclays Trade Support — FAQs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #00aeef 0%, #003d6b 100%); color: #fff; padding: 40px 20px; text-align: center; }
+    .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+    .header p { font-size: 16px; opacity: 0.9; }
+    .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .faq-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .faq-q { font-size: 18px; font-weight: 600; color: #003d6b; margin-bottom: 12px; }
+    .faq-a { font-size: 15px; color: #475569; }
+    .footer { text-align: center; padding: 40px; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Trade Finance Knowledge Base</h1>
+    <p>Frequently Asked Questions & Platform Support</p>
+  </div>
+  <div class="container">
+    <div class="faq-item">
+      <div class="faq-q">What is UCP 600?</div>
+      <div class="faq-a">UCP 600 (Uniform Customs and Practice for Documentary Credits) is a set of rules published by the International Chamber of Commerce (ICC) that governs Letters of Credit. It standardizes trade finance practices globally and is used by banks, importers, and exporters.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What documents can I upload to the platform?</div>
+      <div class="faq-a">You can upload PDFs, CSV files, Excel spreadsheets (.xls/.xlsx), and images (JPG, JPEG, PNG). Supported document types include Invoices, Purchase Orders, Bills of Lading, and Letters of Credit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is a Letter of Credit (LC)?</div>
+      <div class="faq-a">A Letter of Credit is a financial document issued by a bank guaranteeing that a buyer's payment to a seller will be received on time and for the correct amount. If the buyer is unable to make the payment, the bank covers the full or remaining amount.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is a Bill of Lading (BOL)?</div>
+      <div class="faq-a">A Bill of Lading is a legal document issued by a carrier to a shipper that details the type, quantity, and destination of goods being carried. It serves as a shipment receipt, a contract of carriage, and a document of title.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does the discrepancy detection work?</div>
+      <div class="faq-a">The platform uses a multi-layered approach: first, rule-based engines check for currency mismatches, date inconsistencies, unauthorized charges, quantity differences, and UCP 600 compliance. Then, an AI layer filters false positives and adds deeper analysis including root cause and business impact assessment.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does the confidence score mean?</div>
+      <div class="faq-a">The confidence score represents the system's assessment of how compliant and consistent your uploaded documents are. A high score means fewer discrepancies were found. It is calculated as 1 minus the overall risk score.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is the risk level indicator?</div>
+      <div class="faq-a">The risk level (LOW, MEDIUM, HIGH, CRITICAL) summarizes the overall transaction risk based on the number and severity of discrepancies found across your documents.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What are SWIFT MT707 and MT799 messages?</div>
+      <div class="faq-a">MT707 is a SWIFT message format used for amendments to documentary credits. MT799 is a free-format message used for bank-to-bank communication, often for pre-advice or notifications about trade transactions.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What happens if I upload only one document?</div>
+      <div class="faq-a">When a single document is uploaded, the platform switches to UCP 600 compliance-only mode. It checks the document against international trade rules but cannot perform inter-document matching (which requires at least 2 documents).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How is my data secured?</div>
+      <div class="faq-a">All uploaded documents are encrypted at rest using AES-256 encryption. Documents are only decrypted in memory during analysis and are never stored in plaintext on the server. Your data remains completely secure and isolated.</div>
+    </div>
+  </div>
+  <div class="footer">
+    &copy; Barclays Corporate & Investment Bank
+  </div>
+</body>
+</html>

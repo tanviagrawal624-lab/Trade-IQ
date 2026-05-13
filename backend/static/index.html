@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barclays Trade Operations Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css?v=4" />
+  <link rel="stylesheet" href="/static/apple_theme.css?v=2" />
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    <button class="sidebar-toggle" id="sidebar-toggle" onclick="document.getElementById('app-layout').classList.toggle('sidebar-collapsed')" title="Toggle Sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-section">
+          <div class="sidebar-heading">MAIN</div>
+          <a href="#" id="nav-dashboard" class="sidebar-item active">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" id="nav-upload" class="sidebar-item">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </div>
+            <span>Upload & Analyze</span>
+          </a>
+          <a href="#" id="nav-history" class="sidebar-item">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <span>Analysis History</span>
+          </a>
+          <a href="#" id="nav-triage" class="sidebar-item">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <span>Email Triage</span>
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-heading">REFERENCE</div>
+          <a href="#" id="nav-rules" class="sidebar-item">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+            </div>
+            <span>Standards & Rules</span>
+          </a>
+          <a href="#" id="nav-settings" class="sidebar-item">
+            <div class="sidebar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <span>Settings</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">HC</div>
+          <div class="user-info">
+            <div class="name">Harsh C.</div>
+            <div class="role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <img class="brand-logo" src="/static/barclays-eagle.svg" alt="Barclays" />
+        <span class="portal-title-nav">Operations Portal</span>
+      </div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="https://home.barclays/news/" target="_blank" rel="noopener noreferrer">News</a>
+        <a href="https://home.barclays/insights/" target="_blank" rel="noopener noreferrer">Insights</a>
+        <a href="https://home.barclays/who-we-are/" target="_blank" rel="noopener noreferrer">Who We Are</a>
+        <a href="https://home.barclays/investor-relations/" target="_blank" rel="noopener noreferrer">Investors</a>
+        <a href="https://home.barclays/sustainability/" target="_blank" rel="noopener noreferrer">Sustainability</a>
+      </nav>
+      <div class="top-actions">
+        <a href="javascript:void(0)" onclick="toggleSupportWidget()">Support</a>
+        <a href="#" class="btn-tertiary">Sign Out</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="view-dashboard" class="view-content active" style="display: block;">
+      <div class="utility-header">
+        <div>
+          <div class="breadcrumb">Barclays Group / Corporate Operations / Trade Finance <span class="badge" style="background:#059669;color:white;margin-left:8px;border:none">🔒 AES-256 ENCRYPTED</span></div>
+          <h1>Trade Operations Portal</h1>
+        </div>
+        <div class="score-card">
+          <div class="score-box">
+            <span class="score-lbl">Risk Level</span>
+            <span id="risk" class="score-val">—</span>
+          </div>
+          <div class="score-box">
+            <span class="score-lbl">Confidence</span>
+            <span id="confidence" class="score-val">—</span>
+          </div>
+          <div class="score-box">
+            <span class="score-lbl">System Decision</span>
+            <span id="lane" class="score-val">—</span>
+          </div>
+          <div id="llm-badge" class="llm-badge" style="display:none;">AI MODE Active</div>
+        </div>
+      </div>
+
+      <div id="single-file-warning" class="resolution-box" style="display:none; margin-bottom: 16px; border-color: #ef4444; background: #fee2e2;">
+          <div class="insight-text" style="color:#991b1b; font-weight:600; font-size:12px;">❗ You have uploaded a single file, hence the comparison is done with UCP 600 rules. It is advisable to upload at least 2 files to start inter document matching</div>
+      </div>
+
+      <div id="summary-bar" class="summary-bar" style="display:none;">
+        <div class="stat-item"><span class="stat-number" id="stat-docs">0</span><span class="stat-label">Documents</span></div>
+        <div class="stat-item"><span class="stat-number" id="stat-total">0</span><span class="stat-label">Findings</span></div>
+        <div class="stat-item st-critical"><span class="stat-number" id="stat-critical">0</span><span class="stat-label">Critical</span></div>
+        <div class="stat-item st-high"><span class="stat-number" id="stat-high">0</span><span class="stat-label">High</span></div>
+        <div class="stat-item st-medium"><span class="stat-number" id="stat-medium">0</span><span class="stat-label">Medium</span></div>
+      </div>
+
+      <div id="security-audit" class="resolution-box" style="display:none; margin-bottom: 16px; border-color: #059669; background: #ecfdf5;">
+          <div class="insight-label" style="color:#059669">🔒 VAULT ENCRYPTION AUDIT</div>
+          <div class="insight-text" id="audit-text">—</div>
+      </div>
+
+      <section class="panel" id="docs-panel" style="display:none;">
+        <div class="panel-header"><h2>Document Summary</h2><span class="badge" id="doc-count">0</span></div>
+        <div id="documents" class="doc-grid"></div>
+      </section>
+
+      <section class="panel" id="disc-panel" style="display:none;">
+        <div class="panel-header"><h2>Discrepancies and Analysis</h2><p>Click to expand details</p></div>
+        <div id="discrepancies" class="disc-list"></div>
+      </section>
+      <section class="panel" id="evidence-panel" style="display:none;">
+        <div class="panel-header"><h2>Evidence Trace</h2><p>Semantic line matching</p></div>
+        <div id="evidence" class="list"></div>
+      </section>
+
+      <section class="panel" id="swift-panel" style="display:none;">
+        <div class="panel-header"><h2>SWIFT Draft Messages</h2><p>Auto-generated from findings</p></div>
+        <div class="swift-tabs">
+          <button class="swift-tab active" onclick="switchTab('mt707-content',this)">MT707 Amendment</button>
+          <button class="swift-tab" onclick="switchTab('mt799-content',this)">MT799 Notification</button>
+        </div>
+        <div id="mt707-content" class="swift-content active"><pre id="mt707" class="mt-message">—</pre></div>
+        <div id="mt799-content" class="swift-content"><pre id="mt799" class="mt-message">—</pre></div>
+      </section>
+
+      <div id="dashboard-empty-state" class="empty" style="padding: 40px; text-align: center; margin-top: 40px; font-size: 14px;">
+        <p>No documents analyzed yet.</p>
+        <p style="margin-top: 10px;"><a href="#" onclick="document.getElementById('nav-upload').click(); return false;" style="color:var(--b-blue-dark); text-decoration: underline; cursor: pointer;">Go to Upload & Analyze</a> to get started.</p>
+      </div>
+    </div>
+
+    <!-- Email Triage View -->
+    <div id="view-triage" class="view-content" style="display: none;">
+      <!-- EMAIL TRIAGE SECTION -->
+      <div class="analysis-panel" id="email-triage-panel" style="margin-top: 20px;">
+          <div class="panel-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                  <h2>Email Triage</h2>
+                  <span id="email-triage-badge" class="badge-count" style="display: none;">0</span>
+              </div>
+              <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+                  <div class="search-box">
+                      <input type="text" id="triage-search" placeholder="Search recipients or subjects..." onkeyup="filterTriageItems()" />
+                  </div>
+                  <span id="triage-user-email" class="triage-user-email"></span>
+                  <button id="fetch-triage-btn" class="btn-primary" onclick="fetchEmailTriage()">
+                      Refresh Inbox
+                  </button>
+              </div>
+          </div>
+          <div id="email-triage-loading" class="triage-status" style="display: none;">
+              <div class="spinner-sm"></div>
+              <span>Fetching and analysing emails...</span>
+          </div>
+          
+          <!-- KANBAN BOARD -->
+          <div id="triage-kanban" class="triage-kanban">
+              <div class="kanban-column" id="col-unread" ondrop="drop(event, 'UNREAD')" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondragenter="dragEnter(event)">
+                  <h3>Unread</h3>
+                  <div class="kanban-list" id="list-unread"></div>
+              </div>
+              <div class="kanban-column" id="col-inprogress" ondrop="drop(event, 'IN_PROGRESS')" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondragenter="dragEnter(event)">
+                  <h3>In Progress</h3>
+                  <div class="kanban-list" id="list-inprogress"></div>
+              </div>
+              <div class="kanban-column" id="col-resolved" ondrop="drop(event, 'RESOLVED')" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondragenter="dragEnter(event)">
+                  <h3>Resolved</h3>
+                  <div class="kanban-list" id="list-resolved"></div>
+              </div>
+          </div>
+          <div id="email-triage-empty" class="triage-status" style="display: none;">
+              <span>No trade finance queries found in inbox</span>
+          </div>
+      </div>
+
+      <!-- AI CHAT MODAL (TRIAGE) -->
+      <div id="chat-modal" class="chat-modal-overlay">
+          <div class="chat-modal-content premium-modal">
+              <div class="chat-modal-header">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                      <div class="ai-avatar-sm">AI</div>
+                      <div>
+                          <h2>AI Email Assistant</h2>
+                          <span id="chat-email-subject" class="chat-email-subject">Analyzing query...</span>
+                      </div>
+                  </div>
+                  <button class="btn-close" onclick="closeChat()">×</button>
+              </div>
+              <div id="chat-body" class="chat-body premium-chat-body">
+                  <!-- Messages populated by JS -->
+                  <div class="chat-welcome">
+                      <i class="fas fa-robot"></i>
+                      <p>How can I assist with this trade inquiry?</p>
+                  </div>
+              </div>
+              <div class="chat-modal-input premium-input-box">
+                  <textarea id="chat-input" placeholder="Ask AI to draft a reply or analyze this email..."></textarea>
+                  <button class="chat-send-btn" onclick="sendMessage()">
+                      <i class="fas fa-paper-plane"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+      <!-- CREDENTIALS MODAL -->
+      <div id="credentials-modal" class="chat-modal-overlay">
+          <div class="chat-modal-content" style="height: auto; width: 400px;">
+              <div class="chat-modal-header">
+                  <div>
+                      <h2>IMAP Credentials</h2>
+                  </div>
+                  <button class="btn-close" onclick="closeCredentialsModal()">×</button>
+              </div>
+              <div class="chat-body" style="padding: 24px;">
+                  <p style="font-size: 13px; color: #475569; margin-bottom: 20px;">
+                      Enter your 16-character <strong>Gmail App Password</strong> to reconnect your live inbox and see your friend's test email.
+                  </p>
+                  <div class="form-group" style="margin-bottom: 20px;">
+                      <label class="form-label" style="color: #64748b;">App Password</label>
+                      <input type="password" id="new-app-password" class="triage-search-input" placeholder="xxxx xxxx xxxx xxxx" style="width: 100%;" />
+                  </div>
+                  <button class="btn-primary" style="width: 100%;" onclick="updateIMAPCredentials()">
+                      Update & Refresh Inbox
+                  </button>
+                  <p style="font-size: 11px; color: #94a3b8; margin-top: 16px; text-align: center;">
+                      Credentials are only stored in memory for this session.
+                  </p>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Upload View -->
+    <div id="view-upload" class="view-content" style="display: none;">
+      <section class="panel upload-panel">
+        <div class="panel-header"><h2>Document Upload</h2><p>Supported: PDF, CSV, Excel, JPG/JPEG, PNG</p></div>
+        <div class="upload-grid">
+          <div class="upload-card"><label for="invoice_docs">Invoice</label><input type="file" id="invoice_docs" multiple accept=".pdf,.csv,.xls,.xlsx,.jpg,.jpeg,.png" /></div>
+          <div class="upload-card"><label for="po_docs">Purchase Order</label><input type="file" id="po_docs" multiple accept=".pdf,.csv,.xls,.xlsx,.jpg,.jpeg,.png" /></div>
+          <div class="upload-card"><label for="receipts">Bill of Lading</label><input type="file" id="receipts" multiple accept=".pdf,.csv,.xls,.xlsx,.jpg,.jpeg,.png" /></div>
+          <div class="upload-card"><label for="supporting_evidence">Letter of Credit</label><input type="file" id="supporting_evidence" multiple accept=".pdf,.csv,.xls,.xlsx,.jpg,.jpeg,.png" /></div>
+          <div class="upload-card"><label for="files">Other Documents</label><input type="file" id="files" multiple accept=".pdf,.csv,.xls,.xlsx,.jpg,.jpeg,.png" /></div>
+        </div>
+        <div class="analysis-config">
+          <h3>Analysis Configuration</h3>
+          <p class="sub-text">Select which discrepancy checks to perform:</p>
+          <div class="config-controls">
+            <button type="button" class="btn-sub" onclick="selectAllChecks(true)">Select All</button>
+            <button type="button" class="btn-sub" onclick="selectAllChecks(false)">Clear All</button>
+          </div>
+          <div class="check-grid" id="check-grid">
+            <!-- Categories rendered here -->
+          </div>
+        </div>
+
+        <div class="staged-section" id="staged-section" style="display:none;">
+          <h3>Documents to Analyze</h3>
+          <p class="sub-text">Choose which files should be included in this audit:</p>
+          <div id="staged-files-list" class="staged-files-list"></div>
+        </div>
+
+        <div class="upload-actions">
+          <button id="analyze-btn" class="btn-primary">
+            <span class="btn-text">Analyze Documents</span>
+            <span class="btn-loading" style="display: none !important;">
+              <span class="spinner"></span> Analyzing…
+            </span>
+          </button>
+        </div>
+        <div id="status" class="status"></div>
+      </section>
+    </div>
+
+    <!-- History View -->
+    <div id="view-history" class="view-content" style="display: none;">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Analysis History</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="badge" id="history-count">0</span>
+            <button class="btn-clear-history" onclick="clearAllHistory()" title="Clear all history">Clear All</button>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </div>
+    
+    <div id="view-rules" class="view-content" style="display: none;">
+      <div class="panel" style="animation-delay:0s">
+        <div class="panel-header"><h2>Standards & Active Rule Engine</h2><p>18 automated checks active · Powered by UCP 600 & ISBP 745</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+          <div class="resolution-box" style="border-color:rgba(0,113,227,0.2);background:rgba(0,113,227,0.04)">
+            <div class="insight-label" style="color:#0071E3;border-bottom-color:rgba(0,113,227,0.15)">UCP 600 — ICC Uniform Customs & Practice</div>
+            <div class="insight-text" style="font-size:12px;line-height:1.7">Governs all documentary credits. Our engine validates Articles 14 (Standard for Examination), 16 (Discrepant Documents), 18 (Commercial Invoice), 20 (Bill of Lading), 28 (Insurance), and 38 (Transferable Credits).</div>
+          </div>
+          <div class="resolution-box" style="border-color:rgba(0,113,227,0.2);background:rgba(0,113,227,0.04)">
+            <div class="insight-label" style="color:#0071E3;border-bottom-color:rgba(0,113,227,0.15)">ISBP 745 — International Standard Banking Practice</div>
+            <div class="insight-text" style="font-size:12px;line-height:1.7">Supplements UCP 600 with practical guidance. Our engine applies Paras. A1–A36 (General Principles), C1–C14 (Invoices), D1–D28 (Transport Documents), and K1–K7 (Insurance Documents).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="animation-delay:0.07s">
+        <div class="panel-header"><h2>Financial Checks</h2><p>4 active detectors · Currency, Amount, Line Items, Charges</p></div>
+        <div class="rules-grid" style="display:flex;flex-direction:column;gap:8px">
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Currency Mismatch</strong><span class="rule-ref">UCP 600 Art. 18(a)(iii)</span><p>Detects currency inconsistencies between LC, Invoice, and PO. All amounts must be in the currency specified by the credit.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Total Amount Mismatch</strong><span class="rule-ref">UCP 600 Art. 18(b)</span><p>Compares total amounts across Invoice and PO with 1.5% tolerance. Invoice must not exceed the LC value (Art. 18b).</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Line Item Verification</strong><span class="rule-ref">ISBP 745 C3, C9</span><p>Validates quantities, unit prices, and item codes between Invoice and PO. Detects unmatched or mispriced line items.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Unauthorized Charges</strong><span class="rule-ref">UCP 600 Art. 18(c)</span><p>Flags freight, handling, insurance, or duty charges on the Invoice that are not authorized or mentioned in the PO.</p></div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="animation-delay:0.14s">
+        <div class="panel-header"><h2>Logistics & Shipping Checks</h2><p>6 active detectors · Dates, Quantity, Weight, Freight, Ports, Shipment</p></div>
+        <div class="rules-grid" style="display:flex;flex-direction:column;gap:8px">
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Date Mismatch</strong><span class="rule-ref">UCP 600 Art. 14(d)</span><p>Cross-checks issue date, shipment date, and expiry date across documents for consistency.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Quantity Check</strong><span class="rule-ref">UCP 600 Art. 30(a)</span><p>Compares quantities between PO and Invoice. Tolerance of ±5% per UCP 600 Art. 30(a) for bulk goods.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Weight Check</strong><span class="rule-ref">ISBP 745 D15</span><p>Detects weight discrepancies across BOL, Invoice, and PO with tolerance band analysis.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Freight Comparison</strong><span class="rule-ref">ISBP 745 D10</span><p>Compares freight/shipping charges between Invoice and PO. Flags variances exceeding 1.5%.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Port Consistency</strong><span class="rule-ref">UCP 600 Art. 20(a)(ii)</span><p>Verifies loading and discharge ports match between LC and BOL. Port mismatches are a documentary credit rejection ground.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Late Shipment</strong><span class="rule-ref">UCP 600 Art. 14(c)</span><p>Checks BOL shipment date against LC latest shipment deadline. Late shipment renders documents discrepant.</p></div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="animation-delay:0.21s">
+        <div class="panel-header"><h2>Compliance & Trade Rules</h2><p>8 active detectors · Parties, Goods, Incoterms, LC, Timeline, UCP, Cross-Ref, Completeness</p></div>
+        <div class="rules-grid" style="display:flex;flex-direction:column;gap:8px">
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Entity/Party Check</strong><span class="rule-ref">UCP 600 Art. 14(a), ISBP 745 A23</span><p>Validates shipper, beneficiary, applicant, and consignee names across all documents. Name mismatches breach strict compliance.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Goods Description Audit</strong><span class="rule-ref">UCP 600 Art. 18(c), ISBP 745 C1</span><p>Compares product descriptions & HS codes between PO and Invoice. Description on invoice must match credit exactly.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Incoterms Consistency</strong><span class="rule-ref">ICC Incoterms® 2020</span><p>Checks Incoterms (FOB, CIF, etc.) are consistent across LC, Invoice, and PO. Mismatches shift risk/cost allocation.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>L/C Condition Compliance</strong><span class="rule-ref">UCP 600 Art. 20(c), 26</span><p>Verifies BOL compliance with LC conditions: partial shipment, transhipment, on-board notation, and clean BOL requirements.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>Timeline Audit</strong><span class="rule-ref">UCP 600 Art. 6(d)</span><p>Validates chronological ordering: PO → Invoice → BOL. Flags reverse-dated documents and excessive timeline gaps.</p></div></div>
+          <div class="rule-row"><span class="sev-badge critical">CRITICAL</span><div class="rule-info"><strong>UCP 600 Full Compliance</strong><span class="rule-ref">UCP 600 Art. 14–16</span><p>Runs full documentary compliance covering presentation period, originals requirement, document linkage, and amendment adherence.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Cross-Reference Validation</strong><span class="rule-ref">ISBP 745 A24–A27</span><p>Verifies reference numbers (PO#, Invoice#, LC#, BOL#) are correctly cited across all documents in the set.</p></div></div>
+          <div class="rule-row"><span class="sev-badge high">HIGH</span><div class="rule-info"><strong>Document Completeness</strong><span class="rule-ref">UCP 600 Art. 14(a)</span><p>Checks if all LC-required documents (Invoice, BOL, Packing List, Certificate of Origin, Insurance) are present.</p></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="view-settings" class="view-content" style="display: none;">
+      <div class="panel"><h2>Settings</h2><div class="empty" style="margin-top: 20px;">Local LLM: Configured via environment variables.</div></div>
+    </div>
+
+    <footer class="portal-footer">
+      <div>Barclays Bank PLC and Barclays Bank UK PLC – Internal Operations Workspace</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Support Widget -->
+  <div id="support-widget" class="sw-container">
+    <div class="sw-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="sw-header-title">🎧 Barclays Support</span>
+        <a href="/static/faq.html" target="_blank" class="sw-faq-link">❓ FAQs</a>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="sw-close" onclick="minimizeSupportWidget()" title="Minimize">
+          <svg width="12" height="2" viewBox="0 0 12 2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="sw-close" onclick="closeSupportWidget()" title="End Session">✕</button>
+      </div>
+    </div>
+
+    <!-- AI Chat View -->
+    <div id="sw-ai" class="sw-view" style="display:flex;">
+      <div id="sw-ai-messages" class="sw-messages"></div>
+      <div class="sw-input-bar">
+        <input id="sw-ai-input" type="text" placeholder="Ask a question..." />
+        <button id="sw-ai-send">➤</button>
+      </div>
+    </div>
+
+    <!-- Live Agent View -->
+    <div id="sw-agent" class="sw-view" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #e2e8f0; padding: 10px 16px;">
+        <button class="sw-back-btn" style="border-bottom:none; padding:0;">← Back to AI</button>
+        <div style="display:flex; gap:8px;">
+          <button class="sw-agent-call-btn" onclick="startVoIPCall()" title="Start Voice Call">📞</button>
+          <button class="sw-agent-end-btn" onclick="endLiveAgentChat()" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer;" title="End Chat">End Chat</button>
+        </div>
+      </div>
+      <div id="sw-agent-messages" class="sw-messages"></div>
+      <div id="sw-agent-typing" style="display:none; padding:0 16px 8px; font-size:11px; color:#64748b; font-style:italic;">Agent is typing...</div>
+      <div class="sw-input-bar">
+        <input type="file" id="sw-agent-file" style="display:none;" accept="image/*" />
+        <button id="sw-agent-attach" style="background:transparent; border:none; margin-right:4px; font-size:16px; cursor:pointer;" title="Attach Image">📎</button>
+        <input id="sw-agent-input" type="text" placeholder="Message the agent..." style="flex:1;" />
+        <button id="sw-agent-send">➤</button>
+      </div>
+    </div>
+
+    <!-- VoIP View -->
+    <div id="sw-voip" class="sw-view" style="display:none;">
+      <button class="sw-back-btn">← Back to AI Chat</button>
+      <div class="sw-voip-screen">
+        <div class="sw-voip-avatar">🎧</div>
+        <div id="sw-voip-status" class="sw-voip-status">Idle</div>
+        <div id="sw-voip-timer" class="sw-voip-timer"></div>
+        <div class="sw-voip-controls">
+          <button id="sw-voip-mute" class="sw-voip-btn sw-voip-mute">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          </button>
+          <button id="sw-voip-hangup" class="sw-voip-btn sw-voip-hangup">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="sw-fab-container" id="sw-fab-container">
+      <div class="sw-fab-menu" id="sw-fab-menu">
+        <button class="sw-fab-item" onclick="startLiveAgent()" title="Chat with Agent">💬</button>
+        <button class="sw-fab-item" onclick="startVoIPCall()" title="Call Support">📞</button>
+      </div>
+      <button class="sw-fab-main" id="sw-fab-main" onclick="toggleFabMenu()">+</button>
+    </div>
+  </div>
+  </div>
+  <!-- Clarification Modal -->
+  <div id="clarification-modal" class="clarification-overlay" onclick="closeClarificationModal(event)">
+    <div class="clarification-modal" onclick="event.stopPropagation()">
+      <button class="clarification-close" onclick="closeClarificationModal()">&times;</button>
+      <div class="clarification-content" id="clarification-content">
+        <div class="empty">Loading document preview...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=38"></script>
+  <script src="/static/support.js?v=15"></script>
+</body>
+</html>

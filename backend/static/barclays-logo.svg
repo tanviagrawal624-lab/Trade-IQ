@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="28" viewBox="0 0 150 28" role="img" aria-label="Barclays">
+  <defs>
+    <linearGradient id="bcl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b5cab"/>
+      <stop offset="100%" stop-color="#00aeef"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(1,2)">
+    <path d="M8 0L16 6.5L12.5 16L3.5 16L0 6.5Z" fill="url(#bcl)"/>
+    <path d="M7.8 3.1L11.8 6.4L10.1 11.2L5.4 11.2L3.8 6.4Z" fill="#ffffff" opacity="0.95"/>
+  </g>
+  <text x="24" y="19" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0b2b4c">Barclays</text>
+</svg>

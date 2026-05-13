@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barclays Trade Operations Portal — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-900: #0055B8;
+      --blue-800: #005EC4;
+      --blue-700: #0066D0;
+      --blue-600: #006CDB;
+      --blue-500: #0071E3;
+      --blue-400: #2684FF;
+      --blue-300: #4D9FFF;
+      --blue-200: #80BFFF;
+      --blue-100: #B3DFFF;
+      --blue-50: #E8F4FF;
+      --gray-900: #1D1D1F;
+      --gray-800: #2D2D2F;
+      --gray-700: #424245;
+      --gray-600: #515154;
+      --gray-500: #86868B;
+      --gray-400: #AEAEB2;
+      --gray-300: #D2D2D7;
+      --gray-200: #E8E8ED;
+      --gray-100: #F5F5F7;
+      --gray-50: #FBFBFD;
+      --red-500: #FF3B30;
+      --red-50: #FFF2F1;
+      --green-500: #34C759;
+      --green-50: #F0FFF4;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .login-page {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Left Panel: Brand ── */
+    .brand-panel {
+      flex: 1;
+      background: linear-gradient(160deg, #1D1D1F 0%, #2D2D3F 40%, #0055B8 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 25% 40%, rgba(0,113,227,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 75% 80%, rgba(0,113,227,0.08) 0%, transparent 40%);
+      pointer-events: none;
+      animation: bgShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-3%, 2%); }
+    }
+
+    .brand-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 440px;
+    }
+
+    .brand-logo {
+      width: 180px;
+      margin-bottom: 48px;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+    }
+
+    .brand-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .brand-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-features {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .brand-feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── Right Panel: Form ── */
+    .form-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px;
+      background: var(--gray-100);
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 22px;
+      padding: 40px 36px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+      animation: formReveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    @keyframes formReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+    }
+
+    .form-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: var(--gray-500);
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-700);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--gray-900);
+      background: rgba(255,255,255,0.6);
+      transition: all 0.25s ease;
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .form-input:focus {
+      border-color: var(--blue-500);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.10);
+    }
+
+    .form-input.error {
+      border-color: var(--red-500);
+      background: var(--red-50);
+    }
+
+    .form-input.error:focus {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: var(--red-500);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-password-wrapper {
+      position: relative;
+    }
+
+    .form-password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray-400);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .form-password-toggle:hover {
+      color: var(--gray-600);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue-500);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0;
+    }
+
+    .form-submit:hover:not(:disabled) {
+      background: #0077ED;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 113, 227, 0.30);
+    }
+
+    .form-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-submit .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .form-divider {
+      display: flex;
+      align-items: center;
+      margin: 28px 0;
+      gap: 16px;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    .form-divider span {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-toggle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--gray-500);
+    }
+
+    .form-toggle a {
+      color: var(--blue-500);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .form-toggle a:hover {
+      color: var(--blue-700);
+    }
+
+    .form-footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    .form-footer a {
+      color: var(--gray-500);
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .demo-hint {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(0,113,227,0.04);
+      border: 1px solid rgba(0, 113, 227, 0.12);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--blue-700);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .demo-hint strong {
+      font-weight: 600;
+    }
+
+    .auth-message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .auth-message.error {
+      display: block;
+      background: var(--red-50);
+      color: var(--red-500);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+    }
+
+    .auth-message.success {
+      display: block;
+      background: var(--green-50);
+      color: var(--green-500);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .login-page {
+        flex-direction: column;
+      }
+      .brand-panel {
+        padding: 40px 24px;
+        min-height: auto;
+      }
+      .brand-content { max-width: 100%; }
+      .brand-features { display: none; }
+      .form-panel { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <!-- Brand Panel -->
+    <div class="brand-panel">
+      <div class="brand-content">
+        <img class="brand-logo" src="/static/barclays-eagle.svg" alt="Barclays" />
+        <div class="brand-title">Trade Operations Portal</div>
+        <div class="brand-subtitle">
+          AI-powered document discrepancy detection and UCP 600 compliance analysis for trade finance operations.
+        </div>
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="brand-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span>AES-256 encrypted document vault</span>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <span>Real-time discrepancy analysis</span>
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span>AI-enhanced UCP 600 compliance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="form-panel">
+      <div class="form-container">
+        <div class="form-header">
+          <h1 id="form-title">Sign in</h1>
+          <p id="form-subtitle">Enter your credentials to access the portal.</p>
+        </div>
+
+        <div id="auth-message" class="auth-message"></div>
+
+        <form id="auth-form" autocomplete="on">
+          <!-- Name (Register only) -->
+          <div class="form-group" id="name-group" style="display:none;">
+            <label class="form-label" for="auth-name">Full Name</label>
+            <input class="form-input" id="auth-name" type="text" placeholder="e.g. Harsh Chauhan" autocomplete="name" />
+            <div class="form-error" id="name-error"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="auth-email">Email</label>
+            <input class="form-input" id="auth-email" type="email" placeholder="you@barclays.com" autocomplete="email" required />
+            <div class="form-error" id="email-error"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="auth-password">Password</label>
+            <div class="form-password-wrapper">
+              <input class="form-input" id="auth-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="form-password-toggle" onclick="togglePassword()" tabindex="-1">
+                <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <div class="form-error" id="password-error"></div>
+          </div>
+
+          <button class="form-submit" id="auth-submit" type="submit">
+            <span id="submit-text">Sign in</span>
+          </button>
+        </form>
+
+        <div class="form-divider"><span>or</span></div>
+
+        <div class="form-toggle">
+          <span id="toggle-text">Don't have an account? </span>
+          <a id="toggle-link" onclick="toggleMode()">Create account</a>
+        </div>
+
+        <div class="demo-hint" style="margin-top: 24px;">
+          <strong>Live Inbox Demo:</strong> operationsbarclays.2026@gmail.com / Operations@barclays
+          <div style="font-size: 11px; margin-top: 4px; color: var(--gray-600);">
+            Note: Gmail requires a 16-character <strong>App Password</strong> if 2FA is enabled.
+          </div>
+        </div>
+
+        <div class="form-footer">
+          Barclays Bank PLC — Internal Operations Workspace<br/>
+          <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isLogin = true;
+
+    function toggleMode() {
+      isLogin = !isLogin;
+      const title = $('form-title');
+      const subtitle = $('form-subtitle');
+      const nameGroup = $('name-group');
+      const submitText = $('submit-text');
+      const toggleText = $('toggle-text');
+      const toggleLink = $('toggle-link');
+      const msg = $('auth-message');
+
+      msg.className = 'auth-message';
+      msg.textContent = '';
+
+      if (isLogin) {
+        title.textContent = 'Sign in';
+        subtitle.textContent = 'Enter your credentials to access the portal.';
+        nameGroup.style.display = 'none';
+        submitText.textContent = 'Sign in';
+        toggleText.textContent = "Don't have an account? ";
+        toggleLink.textContent = 'Create account';
+      } else {
+        title.textContent = 'Create account';
+        subtitle.textContent = 'Set up your credentials to get started.';
+        nameGroup.style.display = 'block';
+        submitText.textContent = 'Create account';
+        toggleText.textContent = 'Already have an account? ';
+        toggleLink.textContent = 'Sign in';
+      }
+    }
+
+    function togglePassword() {
+      const input = $('auth-password');
+      const eyeOn = $('eye-icon');
+      const eyeOff = $('eye-off-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOn.style.display = 'none';
+        eyeOff.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOn.style.display = 'block';
+        eyeOff.style.display = 'none';
+      }
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    function showMessage(text, type) {
+      const msg = $('auth-message');
+      msg.textContent = text;
+      msg.className = 'auth-message ' + type;
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.form-error').forEach(e => { e.classList.remove('visible'); e.textContent = ''; });
+      document.querySelectorAll('.form-input').forEach(i => i.classList.remove('error'));
+      $('auth-message').className = 'auth-message';
+    }
+
+    function setError(inputId, errorId, message) {
+      $(inputId).classList.add('error');
+      $(errorId).textContent = message;
+      $(errorId).classList.add('visible');
+    }
+
+    $('auth-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const email = $('auth-email').value.trim();
+      const password = $('auth-password').value;
+      const name = isLogin ? '' : $('auth-name').value.trim();
+      const btn = $('auth-submit');
+      const submitText = $('submit-text');
+
+      let hasError = false;
+      if (!isLogin && !name) { setError('auth-name', 'name-error', 'Full name is required.'); hasError = true; }
+      if (!email) { setError('auth-email', 'email-error', 'Email is required.'); hasError = true; }
+      if (!password) { setError('auth-password', 'password-error', 'Password is required.'); hasError = true; }
+      if (!isLogin && password.length < 8) { setError('auth-password', 'password-error', 'Password must be at least 8 characters.'); hasError = true; }
+      if (hasError) return;
+
+      btn.disabled = true;
+      submitText.innerHTML = '<span class="spinner"></span>' + (isLogin ? 'Signing in...' : 'Creating account...');
+
+      try {
+        const endpoint = isLogin ? '/api/login' : '/api/register';
+        const body = isLogin ? { email, password } : { email, password, name };
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showMessage(data.error || 'Something went wrong.', 'error');
+          return;
+        }
+
+        sessionStorage.setItem('trade_ai_token', data.token);
+        sessionStorage.setItem('trade_ai_user', JSON.stringify(data.user));
+        window.location.href = '/';
+      } catch (err) {
+        showMessage('Connection error. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        submitText.textContent = isLogin ? 'Sign in' : 'Create account';
+      }
+    });
+
+    // If already authenticated, redirect to app
+    if (sessionStorage.getItem('trade_ai_token')) {
+      fetch('/api/me', {
+        headers: { 'Authorization': 'Bearer ' + sessionStorage.getItem('trade_ai_token') }
+      }).then(r => {
+        if (r.ok) window.location.href = '/';
+        else sessionStorage.removeItem('trade_ai_token');
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      # Uncomment these to enable Ollama for enhanced semantic analysis
+      # - OLLAMA_MODEL=llama2
+      # - OLLAMA_URL=http://ollama:11434
+      - VERCEL=
+    # Uncomment to link to ollama service below
+    # depends_on:
+    #   - ollama
+
+  # Optional: Ollama service for local LLM-powered analysis
+  # To use: uncomment all 'ollama' sections, run 'docker-compose up', then set OLLAMA_MODEL=llama2
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   environment:
+  #     - OLLAMA_DEBUG=1
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   restart: always
+  #   # Note: First run requires downloading the model (~4GB for llama2)
+  #   # After starting, run: docker exec <container_name> ollama pull llama2
+
+# volumes:
+#   ollama_data:
